@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d20">
+<title>THINK AGAIN | AI 학습 유형 테스트</title>
+<style>
+:root{
+  --bg:#090d20;
+  --panel:#111831;
+  --panel2:#172141;
+  --line:#29365d;
+  --text:#f4f5ff;
+  --muted:#aab4d2;
+  --purple:#9b83ff;
+  --cyan:#75d9ed;
+  --green:#79dfbd;
+  --pink:#ff91c8;
+  --danger:#ff7a99;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 80% 0%,#282052 0,transparent 38%),radial-gradient(ellipse at 0% 60%,#102c49 0,transparent 32%),var(--bg);
+  color:var(--text);
+  font-family:Inter,"Noto Sans KR",system-ui,-apple-system,sans-serif;
+  line-height:1.65;
+  min-height:100vh;
+}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(920px,calc(100% - 32px));margin:auto;padding:28px 0 70px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:42px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.16em;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.brand span{color:var(--purple)}
+.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+.admin-link-btn{
+  font-size:12px;
+  color:#d8ceff;
+  background:#9b83ff18;
+  border:1px solid #9b83ff45;
+  padding:6px 12px;
+  border-radius:999px;
+  transition:.2s;
+}
+.admin-link-btn:hover{background:#9b83ff30;border-color:var(--purple);color:#fff}
+
+.hero,.panel{
+  background:linear-gradient(145deg,rgba(23,33,65,.96),rgba(14,21,43,.96));
+  border:1px solid var(--line);
+  border-radius:26px;
+  box-shadow:0 22px 70px #0005;
+}
+.hero{padding:clamp(28px,6vw,58px);position:relative;overflow:hidden}
+.orb{position:absolute;width:270px;height:270px;border-radius:50%;right:-75px;top:-105px;background:radial-gradient(circle,#9b83ff55,transparent 68%);pointer-events:none}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.18em}
+.hero h1{font-size:clamp(42px,8vw,76px);line-height:1.04;letter-spacing:-.055em;margin:18px 0}
+.hero h1 em{font-style:normal;color:var(--purple)}
+.lead{color:#c5cce4;max-width:610px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 30px}
+.chip{background:#ffffff0b;border:1px solid #ffffff18;border-radius:999px;padding:7px 12px;color:#d7dcf2;font-size:12px}
+
+.primary,.secondary,.danger-btn{border:0;border-radius:14px;padding:14px 22px;font-weight:800;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.primary{background:linear-gradient(100deg,#8f78ff,#6c8cff);color:white;box-shadow:0 8px 25px #806cff44}
+.primary:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#ffffff0c;color:var(--text);border:1px solid var(--line)}
+.secondary:hover:not(:disabled){background:#ffffff14;border-color:#44588f}
+.danger-btn{background:#ff7a9918;color:#ffb4c5;border:1px solid #ff7a9950;padding:10px 14px;font-size:12px;border-radius:10px}
+.danger-btn:hover{background:#ff7a9930;color:#fff}
+
+.note{font-size:12px;color:var(--muted);margin-top:18px}
+.hidden{display:none!important}
+.panel{padding:clamp(20px,4vw,36px)}
+.progress-head{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:10px}
+.bar{height:8px;background:#ffffff12;border-radius:99px;overflow:hidden}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));width:0;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:30px 0 12px}
+.qnum{font-size:12px;color:var(--cyan);font-weight:800;letter-spacing:.1em}
+.question{font-size:clamp(21px,4vw,29px);line-height:1.45;margin:0 0 24px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.choice{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:13px 5px;color:#dfe4f8;min-height:74px;transition:.15s}
+.choice:hover{background:#ffffff12;border-color:#495d96}
+.choice strong{display:block;font-size:20px}
+.choice small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.choice.selected{background:#8f78ff28;border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple);color:white}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.nav button{min-width:120px}
+
+.result-head{text-align:center;padding:12px 0 20px}
+.result-head .eyebrow{color:var(--green)}
+.result-head h2{font-size:clamp(30px,6vw,48px);margin:10px 0}
+.result-head p{color:var(--muted);margin:0}
+
+/* Save Status Badge */
+.save-status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:16px;
+  padding:7px 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  background:#79dfbd18;
+  border:1px solid #79dfbd55;
+  color:var(--green);
+}
+.save-status.saving{
+  background:#75d9ed18;
+  border-color:#75d9ed55;
+  color:var(--cyan);
+}
+.save-status.error{
+  background:#ff91c818;
+  border-color:#ff91c855;
+  color:var(--pink);
+}
+.status-dot{
+  width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;
+}
+
+.type-card{border:1px solid var(--line);border-radius:20px;padding:22px;margin:14px 0;background:#ffffff08}
+.type-card h3{margin:0;font-size:23px}
+.type-en{font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.score-pill{display:inline-block;margin:10px 0;background:#9b83ff20;color:#d8ceff;border:1px solid #9b83ff55;padding:5px 10px;border-radius:999px;font-size:12px}
+.type-card p{color:#c5cce4;margin:10px 0}
+.type-card h4{font-size:13px;color:var(--cyan);margin:18px 0 5px}
+.bars{margin-top:16px}
+.score-row{margin:15px 0}
+.score-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.track{height:10px;background:#ffffff12;border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#8f78ff,#65cde9);transition:width .4s ease}
+.subtle{color:var(--muted);font-size:12px}
+.share-card{margin:25px 0;padding:24px;border-radius:20px;background:linear-gradient(135deg,#202052,#102b48);border:1px solid #7770c5;text-align:center}
+.share-card .mini{letter-spacing:.2em;font-size:10px;color:#b8b1ff;font-weight:900}
+.share-card h3{font-size:27px;margin:8px 0}
+.share-card p{margin:5px;color:#d5dcf6}
+.share-actions{display:flex;flex-wrap:wrap;gap:10px}
+.share-actions button{flex:1;min-width:160px}
+.section-title{font-size:20px;margin:28px 0 12px}
+.disclaimer{padding:14px;border:1px solid #ffffff18;background:#ffffff08;border-radius:14px;color:var(--muted);font-size:12px;margin-top:22px}
+
+/* Admin Dashboard Styles */
+.admin-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  padding-bottom:20px;
+  margin-bottom:24px;
+}
+.admin-header h2{margin:6px 0 4px;font-size:clamp(24px,4vw,32px)}
+.admin-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.admin-controls .secondary,.admin-controls .primary{padding:10px 14px;font-size:12px;border-radius:10px}
+
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:24px;
+}
+.kpi-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+}
+.kpi-label{font-size:11px;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+.kpi-value{font-size:clamp(20px,3vw,26px);font-weight:900;color:#fff;line-height:1.2}
+.kpi-sub{font-size:11px;color:var(--cyan);margin-top:4px}
+
+.charts-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-bottom:26px;
+}
+.chart-box{
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:18px 20px;
+}
+.chart-box h3{margin:0 0 4px;font-size:15px}
+.chart-box .subtle{margin-bottom:14px;display:block}
+
+.table-wrap{
+  width:100%;
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:rgba(9,13,32,.45);
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:640px;
+  font-size:13px;
+}
+th,td{
+  padding:12px 14px;
+  text-align:left;
+  border-bottom:1px solid rgba(41,54,93,.6);
+}
+th{
+  font-size:11px;
+  letter-spacing:.06em;
+  color:var(--muted);
+  background:rgba(23,33,65,.8);
+  font-weight:800;
+  position:sticky;
+  top:0;
+}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+.type-badge{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:999px;
+  margin:2px 4px 2px 0;
+  border:1px solid transparent;
+}
+.empty-state{
+  text-align:center;
+  padding:36px 16px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* Modal Styles */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(5,8,20,.78);
+  backdrop-filter:blur(6px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  z-index:100;
+}
+.modal-card{
+  width:min(400px,100%);
+  background:linear-gradient(145deg,#172141,#0e152b);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:26px;
+  box-shadow:0 24px 80px #000a;
+}
+.modal-card h3{margin:0 0 6px;font-size:20px}
+.modal-card p{margin:0 0 16px;color:var(--muted);font-size:13px}
+.pin-input{
+  width:100%;
+  padding:13px 16px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:rgba(9,13,32,.7);
+  color:#fff;
+  font-size:18px;
+  letter-spacing:.35em;
+  text-align:center;
+  outline:none;
+  margin-bottom:10px;
+}
+.pin-input:focus{border-color:var(--purple);box-shadow:0 0 0 2px #9b83ff33}
+.pin-error{color:var(--pink);font-size:12px;margin-bottom:10px;min-height:18px}
+.modal-actions{display:flex;gap:8px;margin-top:8px}
+.modal-actions button{flex:1;padding:12px 14px;font-size:13px}
+
+/* Toast */
+.toast{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:#1c274d;
+  border:1px solid var(--purple);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:600;
+  box-shadow:0 12px 30px #0008;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  z-index:120;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.footer{text-align:center;color:#7783a8;font-size:11px;margin-top:34px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.footer-link{background:none;border:0;color:#8e9bc5;font-size:11px;text-decoration:underline;cursor:pointer}
+.footer-link:hover{color:#fff}
+
+@media(max-width:780px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .charts-grid{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  .wrap{width:calc(100% - 22px);padding-top:18px}
+  .top{margin-bottom:24px}
+  .scale{gap:5px}
+  .choice{padding:10px 2px;min-height:68px}
+  .choice small{font-size:9px}
+  .nav button{min-width:0;flex:1}
+  .hero,.panel{border-radius:20px}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .top,.hero,.panel:not(#result),.share-actions,.footer,.save-status{display:none!important}
+  #result{display:block!important;background:#fff;color:#111;border:0;box-shadow:none}
+  .type-card,.share-card{break-inside:avoid;color:#111;background:#f4f3ff}
+  .type-card p,.subtle,.result-head p{color:#444}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand" id="brandHome" title="처음으로 돌아가기">THINK <span>AGAIN</span></div>
+    <div class="top-right">
+      <div class="tag">AI LEARNING TYPE TEST</div>
+      <button type="button" class="admin-link-btn" id="openAdminBtn">📊 관리자 대시보드</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. INTRO SECTION -->
+    <section id="intro" class="hero">
+      <div class="orb"></div>
+      <div class="eyebrow">A SELF-REFLECTION PROJECT</div>
+      <h1>AI 시대,<br>나는 어떻게<br><em>생각하고</em> 있을까?</h1>
+      <p class="lead">AI를 사용하는 습관을 돌아보고 나의 학습 성향을 알아보세요. 정답은 없습니다. 평소 공부하는 모습을 떠올리며 솔직하게 답해 주세요.</p>
+      <div class="chips">
+        <span class="chip">16 QUESTIONS</span>
+        <span class="chip">약 3분</span>
+        <span class="chip">4 LEARNING TENDENCIES</span>
+      </div>
+      <button class="primary" id="startBtn">테스트 시작하기 →</button>
+      <p class="note">응답은 익명으로 처리되어 연구 및 학습 유형 통계 분석에만 안전하게 저장됩니다.</p>
+    </section>
+
+    <!-- 2. QUIZ SECTION -->
+    <section id="quiz" class="panel hidden" aria-live="polite">
+      <div class="progress-head"><span>YOUR PROGRESS</span><span id="progressText">1 / 16</span></div>
+      <div class="bar"><div id="progressBar"></div></div>
+      <div class="qmeta"><span class="qnum" id="qnum">QUESTION 01</span></div>
+      <h2 class="question" id="questionText"></h2>
+      <div class="scale" id="choices">
+        <button class="choice" data-value="1"><strong>1</strong><small>전혀 아니다</small></button>
+        <button class="choice" data-value="2"><strong>2</strong><small>아니다</small></button>
+        <button class="choice" data-value="3"><strong>3</strong><small>보통이다</small></button>
+        <button class="choice" data-value="4"><strong>4</strong><small>그렇다</small></button>
+        <button class="choice" data-value="5"><strong>5</strong><small>매우 그렇다</small></button>
+      </div>
+      <div class="nav">
+        <button class="secondary" id="prevBtn">← 이전</button>
+        <button class="primary" id="nextBtn" disabled>다음 →</button>
+      </div>
+      <p class="note">각 문항에 가장 가까운 응답 하나를 선택해 주세요.</p>
+    </section>
+
+    <!-- 3. RESULT SECTION -->
+    <section id="result" class="panel hidden">
+      <div class="result-head">
+        <div class="eyebrow">YOUR LEARNING PROFILE</div>
+        <h2>나의 AI 학습 유형</h2>
+        <p id="resultIntro"></p>
+        <div class="save-status saving" id="saveStatus">
+          <span class="status-dot"></span>
+          <span id="saveStatusText">결과를 연구 데이터로 저장하는 중...</span>
+        </div>
+      </div>
+      <div id="winnerCards"></div>
+      <h3 class="section-title">유형별 점수 분석</h3>
+      <div class="bars" id="scoreBars"></div>
+      <div class="share-card" id="shareCard">
+        <div class="mini">THINK AGAIN · MY RESULT</div>
+        <h3 id="shareTitle">나의 학습 유형</h3>
+        <p id="shareSubtitle">AI 시대, 나의 학습 습관을 확인했어요.</p>
+        <p class="subtle" id="shareScores"></p>
+      </div>
+      <div class="share-actions">
+        <button class="primary" id="copyBtn">결과 문구 복사</button>
+        <button class="secondary" id="saveBtn">결과 카드 이미지 저장</button>
+        <button class="secondary" id="restartBtn">다시 테스트</button>
+      </div>
+      <div class="disclaimer">
+        <strong>결과 해석 안내</strong><br>
+        이 테스트는 모둠 탐구를 위해 자체 제작한 학습 습관 자기점검 도구입니다. 검증된 심리검사나 학습능력·지능 진단이 아니며, 결과는 응답한 상황과 시점에 따라 달라질 수 있습니다. 네 유형은 우열이 아닌 서로 다른 학습 성향을 나타냅니다.
+      </div>
+    </section>
+
+    <!-- 4. ADMIN DASHBOARD SECTION -->
+    <section id="admin" class="panel hidden">
+      <div class="admin-header">
+        <div>
+          <div class="eyebrow">REAL-TIME RESEARCH DASHBOARD</div>
+          <h2>관리자 대시보드</h2>
+          <span class="subtle" id="adminSyncText">실시간으로 수집된 전체 익명 응답 통계를 확인합니다.</span>
+        </div>
+        <div class="admin-controls">
+          <button type="button" class="secondary" id="refreshAdminBtn">↻ 새로고침</button>
+          <button type="button" class="primary" id="exportCsvBtn">↓ CSV 내보내기</button>
+          <button type="button" class="secondary" id="closeAdminBtn">← 테스트로 돌아가기</button>
+        </div>
+      </div>
+
+      <!-- Summary KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">총 응답 수</div>
+          <div class="kpi-value" id="kpiTotal">0명</div>
+          <div class="kpi-sub">누적 제출 데이터</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">최다 대표 유형</div>
+          <div class="kpi-value" id="kpiTopType">-</div>
+          <div class="kpi-sub" id="kpiTopTypeSub">응답 집계 중</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">복합 유형 비율</div>
+          <div class="kpi-value" id="kpiTieRate">0%</div>
+          <div class="kpi-sub" id="kpiTieCount">동점 응답 0명</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">평균 AI 의존 주의형 점수</div>
+          <div class="kpi-value" id="kpiAvgDep">0.0</div>
+          <div class="kpi-sub">20점 만점 기준</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-grid">
+        <div class="chart-box">
+          <h3>대표 유형 분포</h3>
+          <span class="subtle">복합 유형 응답자는 해당 유형 모두 집계됩니다.</span>
+          <div id="distBars"></div>
+        </div>
+        <div class="chart-box">
+          <h3>유형별 평균 점수 비교</h3>
+          <span class="subtle">전체 응답자의 각 성향 평균 점수 (20점 만점)</span>
+          <div id="avgBars"></div>
+        </div>
+      </div>
+
+      <!-- Recent Responses Table -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <h3 class="section-title" style="margin:0">최근 응답 내역</h3>
+        <span class="subtle" id="tableCountText">총 0건</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>응답 일시</th>
+              <th>대표 유형</th>
+              <th>독립적 사고</th>
+              <th>AI 협력</th>
+              <th>의존 주의</th>
+              <th>검증 중심</th>
+              <th style="text-align:right">관리</th>
+            </tr>
+          </thead>
+          <tbody id="responsesTableBody">
+            <tr><td colspan="7" class="empty-state">불러오는 중입니다...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>THINK AGAIN · STUDENT RESEARCH PROJECT</div>
+    <button type="button" class="footer-link" id="footerAdminBtn">관리자 대시보드 열기</button>
+  </footer>
+</div>
+
+<!-- Passcode Modal for Admin Dashboard -->
+<div class="modal-backdrop hidden" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+  <div class="modal-card">
+    <div class="eyebrow" style="margin-bottom:6px">ADMIN ACCESS</div>
+    <h3 id="pinModalTitle">관리자 대시보드 인증</h3>
+    <p>수집된 전체 응답 통계를 보려면 관리자 PIN 번호를 입력해 주세요. (테스트용 기본 PIN: <strong style="color:var(--cyan)">0000</strong>)</p>
+    <input type="password" inputmode="numeric" maxlength="8" class="pin-input" id="pinInput" placeholder="••••" autocomplete="off">
+    <div class="pin-error" id="pinError"></div>
+    <div class="modal-actions">
+      <button type="button" class="secondary" id="pinCancelBtn">취소</button>
+      <button type="button" class="primary" id="pinSubmitBtn">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+// ---------- Firebase Setup ----------
+const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+let db = null;
+let auth = null;
+let currentUser = null;
+let unsubscribeResponses = null;
+let allResponses = [];
+let adminUnlocked = false;
+const DEMO_PIN = "0000";
+
+async function initFirebase() {
+  try {
+    if (typeof __firebase_config === "undefined") {
+      throw new Error("Firebase config not provided");
+    }
+    const firebaseConfig = JSON.parse(__firebase_config);
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+    auth = getAuth(app);
+
+    if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+      const cred = await signInWithCustomToken(auth, __initial_auth_token);
+      currentUser = cred.user;
+    } else {
+      const cred = await signInAnonymously(auth);
+      currentUser = cred.user;
+    }
+  } catch (err) {
+    console.warn("Firebase initialization failed, using local fallback for session:", err);
+  }
+}
+
+const firebaseReady = initFirebase();
+
+function getResultsCollectionRef() {
+  return collection(db, "artifacts", appId, "public", "data", "think_again_results");
+}
+
+// ---------- Quiz Data ----------
+const types = [
+  {
+    key:"independent",
+    name:"독립적 사고형",
+    en:"INDEPENDENT THINKER",
+    color:"#83c9ff",
+    summary:"스스로 생각하고 해결하는 과정을 중요하게 여기는 성향입니다. AI의 답을 먼저 받기보다 자신의 생각을 세우고 학습 내용을 직접 소화하려는 편입니다.",
+    strength:"자기주도적으로 문제에 접근하고, 배운 내용을 자신의 언어로 정리하려는 태도가 강점입니다.",
+    caution:"AI가 제공할 수 있는 새로운 관점이나 효율적인 설명까지 놓치지 않도록 필요할 때는 보조 도구로 활용해 보세요.",
+    advice:"먼저 혼자 해결 방법을 적어 본 뒤 AI에게 다른 접근법이나 반례를 요청해 보세요. 마지막에는 두 접근법의 차이를 비교하면 사고를 더 확장할 수 있습니다."
+  },
+  {
+    key:"collaborator",
+    name:"AI 협력형",
+    en:"AI COLLABORATOR",
+    color:"#b49aff",
+    summary:"AI를 정답을 대신 내리는 도구라기보다 아이디어를 주고받는 학습 파트너로 활용하는 성향입니다.",
+    strength:"질문과 재질문을 통해 설명을 구체화하고, AI의 제안을 자신의 생각과 결합하는 방식이 강점입니다.",
+    caution:"AI와의 대화가 길어지는 것 자체가 깊은 학습을 보장하지는 않습니다. 최종 이해와 판단이 자신의 것인지 확인해 보세요.",
+    advice:"AI에게 정답만 요구하기보다 힌트, 반례, 다른 풀이를 요청하세요. 대화가 끝난 뒤에는 화면을 보지 않고 핵심 내용을 자신의 말로 설명해 보세요."
+  },
+  {
+    key:"dependent",
+    name:"AI 의존 주의형",
+    en:"AI DEPENDENCY ALERT",
+    color:"#ff9bc5",
+    summary:"학습 과정에서 AI의 도움을 빠르게 찾거나 답변을 충분히 검토하지 않고 활용하는 습관이 나타날 가능성이 있습니다.",
+    strength:"필요한 도움을 적극적으로 찾고 디지털 도구를 학습에 활용하려는 행동은 출발점이 될 수 있습니다.",
+    caution:"AI가 제시한 답을 이해하거나 스스로 재구성하는 과정이 생략되면 학습한 내용을 혼자 적용하기 어려울 수 있습니다.",
+    advice:"AI를 열기 전에 3분 동안 자신의 생각이나 풀이를 먼저 적어 보세요. 답변을 확인한 뒤에는 AI를 닫고 같은 내용을 다시 설명하거나 유사 문제를 풀어 보세요."
+  },
+  {
+    key:"verifier",
+    name:"검증 중심형",
+    en:"CRITICAL VERIFIER",
+    color:"#83e0c0",
+    summary:"AI가 제시한 정보의 근거와 정확성을 확인하고, 다른 자료와 비교한 뒤 활용하려는 성향입니다.",
+    strength:"정보의 오류나 편향을 경계하고 근거를 확인하는 비판적 태도가 강점입니다.",
+    caution:"검증에만 집중하다 보면 아이디어를 빠르게 탐색하거나 직접 시도하는 시간이 줄어들 수 있습니다.",
+    advice:"출처 확인과 교차 검증을 유지하면서, AI에게 대안이나 반대 관점을 요청해 탐색 범위를 넓혀 보세요."
+  }
+];
+
+const questions = [
+  {t:0,q:"AI를 사용하기 전에 먼저 스스로 답이나 해결 방법을 생각해 본다."},
+  {t:1,q:"AI에게 추가 질문을 하며 처음보다 더 깊이 이해하려고 한다."},
+  {t:2,q:"과제를 시작할 때 내 생각을 정리하기 전에 AI부터 실행하는 편이다."},
+  {t:3,q:"AI가 알려준 정보가 맞는지 다른 자료나 출처를 찾아 확인한다."},
+  {t:0,q:"AI 없이도 학습한 내용을 내 말로 설명하거나 정리할 수 있다."},
+  {t:1,q:"AI의 답변을 참고해 새로운 아이디어나 나만의 해결 방법을 발전시킨다."},
+  {t:2,q:"AI의 답변을 완전히 이해하지 못해도 과제에 활용한 적이 있다."},
+  {t:3,q:"AI의 답변에 근거가 부족하거나 오류가 있을 가능성을 고려한다."},
+  {t:0,q:"어려운 문제를 만나면 정답을 보기 전에 해결 과정을 충분히 고민한다."},
+  {t:1,q:"AI에게 힌트나 다른 풀이를 요청해 학습에 활용한다."},
+  {t:2,q:"AI를 사용할 수 없으면 과제나 학습을 시작하기가 어렵게 느껴진다."},
+  {t:3,q:"AI의 설명을 교과서, 수업 자료 또는 신뢰할 만한 자료와 비교한다."},
+  {t:0,q:"과제의 최종 결과물을 만들 때 내 판단과 표현을 중심에 둔다."},
+  {t:1,q:"AI를 활용한 뒤에도 최종 답변이나 결과물은 내가 직접 구성한다."},
+  {t:2,q:"AI가 만든 답변을 충분히 검토하거나 수정하지 않고 그대로 사용하는 경우가 있다."},
+  {t:3,q:"AI의 답변을 그대로 받아들이기보다 왜 그런 결론이 나왔는지 따져 본다."}
+];
+
+let answers = Array(questions.length).fill(null);
+let current = 0;
+
+const $ = id => document.getElementById(id);
+
+function showToast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function show(id) {
+  ["intro", "quiz", "result", "admin"].forEach(x => $(x).classList.toggle("hidden", x !== id));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function setSaveStatus(mode, text) {
+  const el = $("saveStatus");
+  el.classList.remove("saving", "error");
+  if (mode === "saving") el.classList.add("saving");
+  if (mode === "error") el.classList.add("error");
+  $("saveStatusText").textContent = text;
+}
+
+// ---------- Quiz Rendering & Logic ----------
+function renderQuestion() {
+  const q = questions[current];
+  $("progressText").textContent = `${current + 1} / ${questions.length}`;
+  $("progressBar").style.width = `${((current + 1) / questions.length) * 100}%`;
+  $("qnum").textContent = `QUESTION ${String(current + 1).padStart(2, "0")}`;
+  $("questionText").textContent = q.q;
+  document.querySelectorAll(".choice").forEach(b => {
+    b.classList.toggle("selected", Number(b.dataset.value) === answers[current]);
+  });
+  $("prevBtn").disabled = current === 0;
+  $("prevBtn").style.opacity = current === 0 ? ".4" : "1";
+  $("nextBtn").disabled = answers[current] === null;
+  $("nextBtn").textContent = current === questions.length - 1 ? "결과 확인하기" : "다음 →";
+}
+
+$("brandHome").addEventListener("click", () => show("intro"));
+$("startBtn").addEventListener("click", () => {
+  answers = Array(questions.length).fill(null);
+  current = 0;
+  show("quiz");
+  renderQuestion();
+});
+$("choices").addEventListener("click", e => {
+  const b = e.target.closest(".choice");
+  if (!b) return;
+  answers[current] = Number(b.dataset.value);
+  renderQuestion();
+});
+$("prevBtn").addEventListener("click", () => {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+});
+$("nextBtn").addEventListener("click", () => {
+  if (answers[current] === null) return;
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    calculate();
+  }
+});
+
+async function saveSubmissionToFirestore(payload) {
+  setSaveStatus("saving", "결과를 연구 데이터로 저장하는 중...");
+  try {
+    await firebaseReady;
+    if (!db || !currentUser) {
+      throw new Error("Firestore not ready");
+    }
+    await addDoc(getResultsCollectionRef(), {
+      ...payload,
+      createdAt: serverTimestamp()
+    });
+    setSaveStatus("saved", "결과가 연구 데이터로 안전하게 저장되었습니다");
+  } catch (err) {
+    console.error("Save error:", err);
+    setSaveStatus("error", "데이터 저장에 실패했습니다. 네트워크 상태를 확인해 주세요.");
+  }
+}
+
+function calculate() {
+  const scoresArr = [0, 0, 0, 0];
+  questions.forEach((q, i) => {
+    scoresArr[q.t] += answers[i];
+  });
+  const max = Math.max(...scoresArr);
+  const winners = scoresArr.map((s, i) => (s === max ? i : -1)).filter(i => i >= 0);
+
+  $("resultIntro").textContent = winners.length === 1
+    ? "가장 높은 점수를 받은 학습 성향을 대표 유형으로 표시했어요."
+    : "최고 점수가 같은 유형이 있어 복합 유형으로 표시했어요.";
+
+  $("winnerCards").innerHTML = winners.map(i => {
+    const t = types[i];
+    return `<article class="type-card" style="border-top:3px solid ${t.color}">
+      <div class="type-en">${t.en}</div>
+      <h3>${t.name}</h3>
+      <span class="score-pill">${scoresArr[i]} / 20점 · 대표 유형</span>
+      <p>${t.summary}</p>
+      <h4>나의 강점</h4><p>${t.strength}</p>
+      <h4>살펴볼 점</h4><p>${t.caution}</p>
+      <h4>맞춤형 학습 조언</h4><p>${t.advice}</p>
+    </article>`;
+  }).join("");
+
+  $("scoreBars").innerHTML = types.map((t, i) => `
+    <div class="score-row">
+      <div class="score-label"><span>${t.name}</span><strong>${scoresArr[i]} / 20</strong></div>
+      <div class="track"><div class="fill" style="width:${(scoresArr[i] / 20) * 100}%;background:${t.color}"></div></div>
+    </div>
+  `).join("");
+
+  const title = winners.map(i => types[i].name).join(" + ");
+  $("shareTitle").textContent = title;
+  $("shareSubtitle").textContent = winners.length > 1 ? "나의 학습 성향은 복합 유형이에요." : "나의 AI 학습 성향을 확인했어요.";
+  $("shareScores").textContent = types.map((t, i) => `${t.name} ${scoresArr[i]}점`).join("  ·  ");
+  $("copyBtn").dataset.text = `THINK AGAIN | 나의 AI 학습 유형: ${title}\n${types.map((t, i) => `${t.name}: ${scoresArr[i]}/20점`).join("\n")}\n\n${winners.map(i => types[i].advice).join("\n")}\n\n자체 제작 학습 습관 자기점검 도구입니다.`;
+
+  show("result");
+
+  // Save anonymized result to Firestore automatically
+  const payload = {
+    timestamp: Date.now(),
+    primaryTypes: winners.map(i => types[i].key),
+    primaryTypeNames: winners.map(i => types[i].name),
+    isTie: winners.length > 1,
+    scores: {
+      independent: scoresArr[0],
+      collaborator: scoresArr[1],
+      dependent: scoresArr[2],
+      verifier: scoresArr[3]
+    },
+    answers: [...answers]
+  };
+  saveSubmissionToFirestore(payload);
+}
+
+$("restartBtn").addEventListener("click", () => {
+  answers = Array(questions.length).fill(null);
+  current = 0;
+  show("intro");
+});
+
+// Copy text (with iframe-safe fallback)
+$("copyBtn").addEventListener("click", () => {
+  const text = $("copyBtn").dataset.text || "";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      $("copyBtn").textContent = "복사 완료!";
+      showToast("결과 문구가 클립보드에 복사되었습니다.");
+      setTimeout(() => ($("copyBtn").textContent = "결과 문구 복사"), 1800);
+    }).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+});
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    $("copyBtn").textContent = "복사 완료!";
+    showToast("결과 문구가 클립보드에 복사되었습니다.");
+    setTimeout(() => ($("copyBtn").textContent = "결과 문구 복사"), 1800);
+  } catch (e) {
+    showToast("복사에 실패했습니다. 직접 선택해 복사해 주세요.");
+  }
+  document.body.removeChild(ta);
+}
+
+// Canvas Share Image Download
+$("saveBtn").addEventListener("click", () => {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 720;
+  const c = canvas.getContext("2d");
+  const g = c.createLinearGradient(0, 0, 1080, 720);
+  g.addColorStop(0, "#202052");
+  g.addColorStop(1, "#102b48");
+  c.fillStyle = g;
+  c.fillRect(0, 0, 1080, 720);
+  c.strokeStyle = "#7770c5";
+  c.lineWidth = 4;
+  c.strokeRect(28, 28, 1024, 664);
+  c.fillStyle = "#b8b1ff";
+  c.font = "bold 28px sans-serif";
+  c.fillText("THINK AGAIN  ·  MY RESULT", 72, 100);
+  c.fillStyle = "#ffffff";
+  c.font = "bold 58px sans-serif";
+  wrapText(c, $("shareTitle").textContent, 72, 225, 900, 76);
+  c.fillStyle = "#d5dcf6";
+  c.font = "28px sans-serif";
+  c.fillText("AI 시대, 나의 학습 습관을 확인했어요.", 72, 330);
+  c.fillStyle = "#cbd5f5";
+  c.font = "23px sans-serif";
+  const rows = $("scoreBars").querySelectorAll(".score-row strong");
+  types.forEach((t, i) => {
+    const scoreTxt = rows[i] ? rows[i].textContent : "";
+    c.fillText(`${t.name}  ${scoreTxt}`, 72, 420 + i * 48);
+  });
+  c.fillStyle = "#aab4d2";
+  c.font = "19px sans-serif";
+  c.fillText("자체 제작 학습 습관 자기점검 도구 · THINK AGAIN", 72, 650);
+  const a = document.createElement("a");
+  a.download = "think-again-result.png";
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+});
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+  const words = text.split(" ");
+  let line = "";
+  for (let n = 0; n < words.length; n++) {
+    const test = line + words[n] + " ";
+    if (ctx.measureText(test).width > maxWidth && n > 0) {
+      ctx.fillText(line, x, y);
+      line = words[n] + " ";
+      y += lineHeight;
+    } else {
+      line = test;
+    }
+  }
+  ctx.fillText(line, x, y);
+}
+
+// ---------- Admin Dashboard & PIN Modal ----------
+function requestAdminOpen() {
+  if (adminUnlocked) {
+    openAdminView();
+    return;
+  }
+  $("pinInput").value = "";
+  $("pinError").textContent = "";
+  $("pinModal").classList.remove("hidden");
+  setTimeout(() => $("pinInput").focus(), 60);
+}
+
+function submitPin() {
+  const val = $("pinInput").value.trim();
+  if (val === DEMO_PIN) {
+    adminUnlocked = true;
+    $("pinModal").classList.add("hidden");
+    openAdminView();
+  } else {
+    $("pinError").textContent = "PIN 번호가 올바르지 않습니다. (기본값: 0000)";
+    $("pinInput").select();
+  }
+}
+
+$("openAdminBtn").addEventListener("click", requestAdminOpen);
+$("footerAdminBtn").addEventListener("click", requestAdminOpen);
+$("pinCancelBtn").addEventListener("click", () => $("pinModal").classList.add("hidden"));
+$("pinSubmitBtn").addEventListener("click", submitPin);
+$("pinInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") submitPin();
+});
+$("closeAdminBtn").addEventListener("click", () => show("intro"));
+$("refreshAdminBtn").addEventListener("click", () => {
+  subscribeAdminData(true);
+  showToast("최신 응답 데이터를 동기화했습니다.");
+});
+
+async function openAdminView() {
+  show("admin");
+  await subscribeAdminData(false);
+}
+
+async function subscribeAdminData(forceRestart) {
+  await firebaseReady;
+  if (!db || !currentUser) {
+    $("adminSyncText").textContent = "데이터베이스 연결을 확인할 수 없습니다.";
+    renderAdminDashboard([]);
+    return;
+  }
+  if (unsubscribeResponses && !forceRestart) return;
+  if (unsubscribeResponses) {
+    unsubscribeResponses();
+    unsubscribeResponses = null;
+  }
+  $("adminSyncText").textContent = "실시간 데이터 구독 중...";
+  unsubscribeResponses = onSnapshot(
+    getResultsCollectionRef(),
+    snapshot => {
+      const items = [];
+      snapshot.forEach(docSnap => {
+        const d = docSnap.data();
+        items.push({ id: docSnap.id, ...d });
+      });
+      // Sort client-side (newest first)
+      items.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      allResponses = items;
+      const nowStr = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      $("adminSyncText").textContent = `실시간 연결됨 · 마지막 업데이트 ${nowStr}`;
+      renderAdminDashboard(items);
+    },
+    err => {
+      console.error("Snapshot error:", err);
+      $("adminSyncText").textContent = "데이터를 불러오는 중 오류가 발생했습니다.";
+    }
+  );
+}
+
+function formatDate(ts) {
+  if (!ts) return "-";
+  const d = new Date(ts);
+  if (Number.isNaN(d.getTime())) return "-";
+  return d.toLocaleString("ko-KR", {
+    year: "2-digit",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+function renderAdminDashboard(items) {
+  const total = items.length;
+  $("kpiTotal").textContent = `${total}명`;
+  $("tableCountText").textContent = `총 ${total}건`;
+
+  const distCounts = { independent: 0, collaborator: 0, dependent: 0, verifier: 0 };
+  const scoreSums = { independent: 0, collaborator: 0, dependent: 0, verifier: 0 };
+  let tieCount = 0;
+
+  items.forEach(item => {
+    if (item.isTie) tieCount++;
+    if (Array.isArray(item.primaryTypes)) {
+      item.primaryTypes.forEach(k => {
+        if (distCounts[k] !== undefined) distCounts[k]++;
+      });
+    }
+    if (item.scores) {
+      types.forEach(t => {
+        scoreSums[t.key] += Number(item.scores[t.key] || 0);
+      });
+    }
+  });
+
+  // Top type KPI
+  if (total === 0) {
+    $("kpiTopType").textContent = "-";
+    $("kpiTopTypeSub").textContent = "아직 응답이 없습니다";
+  } else {
+    let maxCount = -1;
+    let topNames = [];
+    types.forEach(t => {
+      const c = distCounts[t.key];
+      if (c > maxCount) {
+        maxCount = c;
+        topNames = [t.name];
+      } else if (c === maxCount && c > 0) {
+        topNames.push(t.name);
+      }
+    });
+    $("kpiTopType").textContent = topNames.length === 1 ? topNames[0] : `${topNames[0]} 외 ${topNames.length - 1}`;
+    $("kpiTopTypeSub").textContent = `${maxCount}명 (${Math.round((maxCount / total) * 100)}%)`;
+  }
+
+  const tieRate = total > 0 ? ((tieCount / total) * 100).toFixed(1) : "0.0";
+  $("kpiTieRate").textContent = `${tieRate}%`;
+  $("kpiTieCount").textContent = `동점 응답 ${tieCount}명`;
+
+  const avgDep = total > 0 ? (scoreSums.dependent / total).toFixed(1) : "0.0";
+  $("kpiAvgDep").textContent = `${avgDep}점`;
+
+  // Distribution Bars
+  $("distBars").innerHTML = types.map(t => {
+    const count = distCounts[t.key];
+    const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+    return `
+      <div class="score-row">
+        <div class="score-label">
+          <span>${t.name}</span>
+          <strong>${count}명 (${pct}%)</strong>
+        </div>
+        <div class="track">
+          <div class="fill" style="width:${pct}%;background:${t.color}"></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Average Score Comparison Bars
+  $("avgBars").innerHTML = types.map(t => {
+    const avg = total > 0 ? scoreSums[t.key] / total : 0;
+    const pct = (avg / 20) * 100;
+    return `
+      <div class="score-row">
+        <div class="score-label">
+          <span>${t.name}</span>
+          <strong>${avg.toFixed(1)} / 20</strong>
+        </div>
+        <div class="track">
+          <div class="fill" style="width:${pct}%;background:${t.color}"></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Responses Table
+  const tbody = $("responsesTableBody");
+  if (total === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" class="empty-state">아직 저장된 응답이 없습니다. 테스트를 완료하면 자동으로 이곳에 표시됩니다.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = items.map(item => {
+    const badges = (item.primaryTypes || []).map(k => {
+      const t = types.find(x => x.key === k);
+      if (!t) return "";
+      return `<span class="type-badge" style="color:${t.color};background:${t.color}20;border-color:${t.color}55">${t.name}</span>`;
+    }).join("");
+    const s = item.scores || {};
+    return `
+      <tr>
+        <td style="white-space:nowrap;color:var(--muted)">${formatDate(item.timestamp)}</td>
+        <td>${badges || "-"}</td>
+        <td>${s.independent ?? "-"}</td>
+        <td>${s.collaborator ?? "-"}</td>
+        <td>${s.dependent ?? "-"}</td>
+        <td>${s.verifier ?? "-"}</td>
+        <td style="text-align:right">
+          <button type="button" class="danger-btn" data-delete-id="${item.id}">삭제</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+// Individual record deletion
+$("responsesTableBody").addEventListener("click", async e => {
+  const btn = e.target.closest("[data-delete-id]");
+  if (!btn) return;
+  const id = btn.getAttribute("data-delete-id");
+  btn.disabled = true;
+  btn.textContent = "삭제중";
+  try {
+    await deleteDoc(doc(db, "artifacts", appId, "public", "data", "think_again_results", id));
+    showToast("응답 기록이 삭제되었습니다.");
+  } catch (err) {
+    console.error("Delete error:", err);
+    showToast("삭제에 실패했습니다.");
+    btn.disabled = false;
+    btn.textContent = "삭제";
+  }
+});
+
+// UTF-8 CSV Export
+$("exportCsvBtn").addEventListener("click", () => {
+  if (!allResponses.length) {
+    showToast("내보낼 응답 데이터가 없습니다.");
+    return;
+  }
+  const headers = [
+    "응답일시",
+    "대표유형",
+    "복합유형여부",
+    "독립적사고형(20)",
+    "AI협력형(20)",
+    "AI의존주의형(20)",
+    "검증중심형(20)",
+    ...Array.from({ length: 16 }, (_, i) => `Q${i + 1}`)
+  ];
+  const escapeCsv = val => `"${String(val ?? "").replace(/"/g, '""')}"`;
+  const rows = allResponses.map(item => {
+    const names = (item.primaryTypeNames || []).join(" + ");
+    const s = item.scores || {};
+    const ans = Array.isArray(item.answers) ? item.answers : Array(16).fill("");
+    return [
+      formatDate(item.timestamp),
+      names,
+      item.isTie ? "예" : "아니오",
+      s.independent ?? "",
+      s.collaborator ?? "",
+      s.dependent ?? "",
+      s.verifier ?? "",
+      ...ans.slice(0, 16)
+    ].map(escapeCsv).join(",");
+  });
+
+  const csvContent = "\uFEFF" + [headers.map(escapeCsv).join(","), ...rows].join("\r\n");
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `think-again-results-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("CSV 파일이 다운로드되었습니다.");
+});
+</script>
+</body>
+</html>
