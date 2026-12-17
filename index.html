@@ -488,7 +488,7 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
   <div class="modal-card">
     <div class="eyebrow" style="margin-bottom:6px">ADMIN ACCESS</div>
     <h3 id="pinModalTitle">관리자 대시보드 인증</h3>
-    <p>수집된 전체 응답 통계를 보려면 관리자 PIN 번호를 입력해 주세요. (테스트용 기본 PIN: <strong style="color:var(--cyan)">0000</strong>)</p>
+    <p>수집된 전체 응답 통계를 보려면 관리자 PIN 번호를 입력해 주세요. 
     <input type="password" inputmode="numeric" maxlength="8" class="pin-input" id="pinInput" placeholder="••••" autocomplete="off">
     <div class="pin-error" id="pinError"></div>
     <div class="modal-actions">
@@ -514,7 +514,7 @@ let currentUser = null;
 let unsubscribeResponses = null;
 let allResponses = [];
 let adminUnlocked = false;
-const DEMO_PIN = "0000";
+const DEMO_PIN = "0820";
 
 async function initFirebase() {
   try {
@@ -865,7 +865,7 @@ function submitPin() {
     $("pinModal").classList.add("hidden");
     openAdminView();
   } else {
-    $("pinError").textContent = "PIN 번호가 올바르지 않습니다. (기본값: 1234)";
+    $("pinError").textContent = "PIN 번호가 올바르지 않습니다.";
     $("pinInput").select();
   }
 }
